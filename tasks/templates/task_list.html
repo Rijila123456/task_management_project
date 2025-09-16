@@ -1,0 +1,27 @@
+{% extends 'panel_base.html' %}
+{% block content %}
+<h2>Tasks</h2>
+<table>
+  <tr><th>Id</th><th>Title</th><th>Status</th><th>Action</th></tr>
+  {% for t in tasks %}
+  <tr>
+    <td>{{ t.id }}</td>
+    <td>{{ t.title }}</td>
+    <td>{{ t.status }}</td>
+    <td>
+      {% if t.status != 'completed' and user.role == 'user' %}
+      <form method="post" action="/api/tasks/{{ t.id }}/">
+        {% csrf_token %}
+        <input type="hidden" name="status" value="completed" />
+        <input type="text" name="completion_report" placeholder="Completion report" required />
+        <input type="number" name="worked_hours" placeholder="Hours" required />
+        <button type="submit">Mark Completed</button>
+      </form>
+      {% else %}
+        -
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

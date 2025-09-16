@@ -1,0 +1,25 @@
+{% extends 'panel_base.html' %}
+{% block content %}
+<h2>SuperAdmin Dashboard</h2>
+<h3>Users</h3>
+<table>
+  <tr><th>ID</th><th>Username</th><th>Role</th><th>Manager</th></tr>
+  {% for u in users %}
+  <tr><td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.role }}</td><td>{{ u.manager }}</td></tr>
+  {% endfor %}
+</table>
+
+<h3>All Tasks</h3>
+<table>
+  <tr><th>Id</th><th>Title</th><th>Assigned To</th><th>Status</th><th>Worked Hours</th></tr>
+  {% for t in tasks %}
+  <tr>
+    <td>{{ t.id }}</td>
+    <td>{{ t.title }}</td>
+    <td>{{ t.assigned_to }}</td>
+    <td>{{ t.status }}</td>
+    <td>{{ t.worked_hours }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
